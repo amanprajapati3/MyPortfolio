@@ -98,17 +98,7 @@ const Contact = () => {
                   type="text"
                   name="name"
                   required
-                  className="
-                    w-full
-                    px-4
-                    py-3
-                    bg-slate-950
-                    border
-                    border-slate-700
-                    rounded-lg
-                    focus:outline-none
-                    focus:border-green-400
-                  "
+                  className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg focus:outline-none focus:border-green-400"
                   placeholder="Enter your name"
                 />
               </div>
@@ -122,17 +112,7 @@ const Contact = () => {
                   type="email"
                   name="email"
                   required
-                  className="
-                    w-full
-                    px-4
-                    py-3
-                    bg-slate-950
-                    border
-                    border-slate-700
-                    rounded-lg
-                    focus:outline-none
-                    focus:border-green-400
-                  "
+                  className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg focus:outline-none focus:border-green-400"
                   placeholder="Enter your email"
                 />
               </div>
@@ -145,17 +125,7 @@ const Contact = () => {
                 <input
                   type="text"
                   name="subject"
-                  className="
-                    w-full
-                    px-4
-                    py-3
-                    bg-slate-950
-                    border
-                    border-slate-700
-                    rounded-lg
-                    focus:outline-none
-                    focus:border-green-400
-                  "
+                  className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg focus:outline-none focus:border-green-400"
                   placeholder="Project discussion"
                 />
               </div>
@@ -169,18 +139,7 @@ const Contact = () => {
                   rows="6"
                   name="message"
                   required
-                  className="
-                    w-full
-                    px-4
-                    py-3
-                    bg-slate-950
-                    border
-                    border-slate-700
-                    rounded-lg
-                    focus:outline-none
-                    focus:border-green-400
-                    resize-none
-                  "
+                  className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-lg focus:outline-none focus:border-green-400 resize-none"
                   placeholder="Tell me about your project..."
                 ></textarea>
               </div>
@@ -188,24 +147,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="
-                  w-full
-                  flex
-                  items-center
-                  justify-center
-                  gap-2
-                  px-6
-                  py-3
-                  bg-green-500
-                  text-slate-950
-                  font-semibold
-                  rounded-lg
-                  transition-all
-                  duration-300
-                  hover:scale-[1.02]
-                  hover:shadow-lg
-                  hover:shadow-green-500/30
-                "
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-green-500 text-slate-950 font-semibold rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-green-500/30"
               >
                 <Send size={18} />
                 {loading ? "Sending..." : "Send Message"}

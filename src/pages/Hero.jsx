@@ -72,7 +72,7 @@ const Hero = () => {
                 </p>
 
                 <p className="ml-4 text-slate-300">
-                  stack: ["React", "Node", "Express", "MongoDB"],
+                  stack: ["React", "Next", "Node", "Express", "MongoDB"],
                 </p>
 
                 <p className="ml-4 text-slate-300">
@@ -92,12 +92,12 @@ const Hero = () => {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20">
           <div className="text-center">
-            <h3 className="text-3xl font-bold text-green-400">5+</h3>
+            <h3 className="text-3xl font-bold text-green-400">11+</h3>
             <p className="text-slate-400">Projects</p>
           </div>
 
           <div className="text-center">
-            <h3 className="text-3xl font-bold text-green-400">2+</h3>
+            <h3 className="text-3xl font-bold text-green-400">10+</h3>
             <p className="text-slate-400">Client Websites</p>
           </div>
 
