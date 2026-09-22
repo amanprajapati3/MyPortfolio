@@ -4,5 +4,16 @@
             "source": "/(.*)",
             "destination": "/"
         }
+    ],
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "Content-Security-Policy",
+                    "value": "default-src 'self' 'unsafe-eval' 'unsafe-inline' formspree.io *.formspree.io cdn.amplitude.com *.posthog.com fonts.googleapis.com *.gstatic.com api.amplitude.com www.googletagmanager.com *.google-analytics.com analytics.google.com ajax.cloudflare.com o478120.ingest.sentry.io www.linkedin.com *.ads.linkedin.com js.stripe.com m.stripe.network m.stripe.com cdnjs.cloudflare.com use.fontawesome.com static.cloudflareinsights.com recaptcha.net *.recaptcha.net https://unpkg.com/visionscarto-world-atlas@1.0.0/world/110m.json www.google.com https://telegram.org/js/telegram-widget.js https://oauth.telegram.org ad.doubleclick.net googleads.g.doubleclick.net *.doubleclick.net"
+                }
+            ]
+        }
     ]
 }

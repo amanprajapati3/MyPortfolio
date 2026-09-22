@@ -25,7 +25,7 @@ const Hero = () => {
 
             <p className="mt-6 text-slate-400 text-lg leading-relaxed max-w-2xl">
               I develop responsive, scalable, and user-focused web
-              applications using React.js, Node.js, Express.js,
+              applications using Next.js, React.js, Node.js, Express.js,
               MongoDB, and Shopify. From business websites to
               full-stack e-commerce platforms, I transform ideas
               into production-ready solutions.
