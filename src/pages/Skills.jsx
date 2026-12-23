@@ -6,24 +6,20 @@ import {
   FaNodeJs,
   FaGitAlt,
   FaGithub,
+  FaPython,
+  FaCode,
 } from "react-icons/fa";
-import { FaPython } from "react-icons/fa";
-import { FaCode } from "react-icons/fa";
-
-
-
+import { SiNextdotjs } from "react-icons/si";
 import {
   SiTailwindcss,
   SiExpress,
   SiMongodb,
   SiMysql,
   SiPostman,
-  SiRedux,
 } from "react-icons/si";
 import ScrollReveal from "../components/ScrollReveal";
 
-const Skills = () => {
-  const skills = [
+const skills = [
   {
     category: "Frontend",
     items: [
@@ -31,7 +27,7 @@ const Skills = () => {
       { name: "CSS3", icon: <FaCss3Alt /> },
       { name: "JavaScript", icon: <FaJs /> },
       { name: "React.js", icon: <FaReact /> },
-      { name: "Next.js", icon: <FaReact /> },
+      { name: "Next.js", icon: <SiNextdotjs /> },
       { name: "Tailwind CSS", icon: <SiTailwindcss /> },
     ],
   },
@@ -68,109 +64,73 @@ const Skills = () => {
   },
 ];
 
+const Skills = () => {
   return (
-    <section className="bg-slate-950 text-white py-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Heading */}
-        <div className="text-center mb-16">
-          <p className="text-green-400 uppercase tracking-widest font-semibold">
-            Technical Skills
-          </p>
+    <section
+      id="skills"
+      className="bg-slate-950 text-white py-10 2xl:py-20 3xl:py-24 overflow-x-clip"
+    >
+      <div className="max-w-7xl 2xl:max-w-[96rem] 3xl:max-w-[112rem] mx-auto px-6 lg:px-8 2xl:px-12">
+        <div className="text-center mb-16 2xl:mb-20">
+          <ScrollReveal direction="up" distance={20} duration={950} delay={0}>
+            <p className="text-green-400 uppercase tracking-widest font-semibold 2xl:text-lg">
+              Technical Skills
+            </p>
+          </ScrollReveal>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4">
-            Technologies I Work With
-          </h2>
+          <ScrollReveal direction="up" distance={26} duration={1050} delay={220}>
+            <h2 className="text-4xl md:text-5xl 2xl:text-6xl 3xl:text-7xl font-bold mt-4">
+              Technologies I Work With
+            </h2>
+          </ScrollReveal>
 
-          <p className="text-slate-400 mt-5 max-w-3xl mx-auto">
-            A collection of technologies and tools I use to build modern,
-            scalable, and high-performance web applications.
-          </p>
+          <ScrollReveal direction="up" distance={22} duration={1000} delay={440}>
+            <p className="text-slate-400 mt-5 max-w-3xl 2xl:max-w-4xl 2xl:text-xl mx-auto">
+              A collection of technologies and tools I use to build modern,
+              scalable, and high-performance web applications.
+            </p>
+          </ScrollReveal>
         </div>
 
-        {/* Skill Categories */}
-        <ScrollReveal direction="left">
-        <div className="space-y-12">
-          {skills.map((group, index) => (
-            <div key={index}>
-              <h3 className="text-2xl font-semibold text-green-400 mb-6">
-                {group.category}
-              </h3>
+        <div className="space-y-12 2xl:space-y-16">
+          {skills.map((group) => (
+            <div key={group.category}>
+              <ScrollReveal
+                direction="left"
+                distance={24}
+                duration={950}
+                delay={0}
+              >
+                <h3 className="text-2xl 2xl:text-3xl font-semibold text-green-400 mb-6 2xl:mb-8">
+                  {group.category}
+                </h3>
+              </ScrollReveal>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 2xl:gap-6 gap-5">
                 {group.items.map((skill, skillIndex) => (
-                  <div
-                    key={skillIndex}
-                    className="
-                      group
-                      bg-slate-900
-                      border
-                      border-slate-800
-                      rounded-xl
-                      p-6
-                      flex
-                      flex-col
-                      items-center
-                      justify-center
-                      gap-3
-                      transition-all
-                      duration-300
-                      hover:border-green-400
-                      hover:-translate-y-2
-                      hover:shadow-lg
-                      hover:shadow-green-500/20
-                    "
+                  <ScrollReveal
+                    key={skill.name}
+                    direction="up"
+                    distance={24}
+                    duration={950}
+                    delay={160 + skillIndex * 140}
+                    className="h-full"
                   >
-                    <div
-                      className="
-                        text-4xl
-                        text-green-400
-                        transition-all
-                        duration-300
-                        group-hover:scale-125
-                        group-hover:rotate-6
-                      "
-                    >
-                      {skill.icon}
-                    </div>
+                    <div className="group h-full bg-slate-900 border border-slate-800 rounded-xl p-6 2xl:p-8 flex flex-col items-center justify-center gap-3 2xl:gap-4 transition-all duration-300 hover:border-green-400 hover:-translate-y-2 hover:shadow-lg hover:shadow-green-500/20">
+                      <div className="text-4xl 2xl:text-5xl text-green-400 transition-all duration-300 group-hover:scale-125 group-hover:rotate-6">
+                        {skill.icon}
+                      </div>
 
-                    <p className="text-slate-300 font-medium text-center">
-                      {skill.name}
-                    </p>
-                  </div>
+                      <p className="text-slate-300 font-medium text-center 2xl:text-lg">
+                        {skill.name}
+                      </p>
+                    </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
           ))}
         </div>
-        </ScrollReveal>
-
-        {/* Bottom Banner */}
-        <ScrollReveal direction="right">
-        <div className="mt-20">
-          <div
-            className="
-              bg-gradient-to-r
-              from-slate-900
-              to-slate-800
-              border
-              border-slate-800
-              rounded-2xl
-              p-8
-              text-center
-            "
-          >
-            <h3 className="text-2xl md:text-3xl font-bold">
-              Full Stack MERN & Shopify Developer
-            </h3>
-
-            <p className="text-slate-400 mt-4 max-w-2xl mx-auto">
-              Passionate about building responsive user interfaces,
-              scalable backend systems, and custom Shopify experiences
-              that solve real-world business problems.
-            </p>
-          </div>
-        </div>
-        </ScrollReveal>
       </div>
     </section>
   );

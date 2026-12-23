@@ -1,62 +1,73 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 
-const ScrollReveal = ({
+const hiddenTransform = (direction, distance) => {
+  switch (direction) {
+    case "up":
+    case "bottom":
+      return `translate3d(0, ${distance}px, 0)`;
+    case "down":
+    case "top":
+      return `translate3d(0, -${distance}px, 0)`;
+    case "left":
+      return `translate3d(-${distance}px, 0, 0)`;
+    case "right":
+      return `translate3d(${distance}px, 0, 0)`;
+    case "none":
+    default:
+      return "translate3d(0, 0, 0)";
+  }
+};
+
+export default function ScrollReveal({
   children,
-  direction = "bottom",
+  direction = "up",
+  className = "",
   delay = 0,
-}) => {
+  duration = 700,
+  distance = 40,
+  threshold = 0.1,
+  once = true,
+}) {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const id = window.requestAnimationFrame(() => setVisible(true));
+      return () => window.cancelAnimationFrame(id);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
+          setVisible(true);
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setVisible(false);
         }
       },
-      {
-        threshold: 0.15,
-      }
+      { threshold }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  const getTransform = () => {
-    switch (direction) {
-      case "left":
-        return "translateX(-80px)";
-
-      case "right":
-        return "translateX(80px)";
-
-      case "top":
-        return "translateY(-80px)";
-
-      default:
-        return "translateY(80px)";
-    }
-  };
+  }, [threshold, once]);
 
   return (
     <div
       ref={ref}
+      className={className}
       style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible
-          ? "translate(0)"
-          : getTransform(),
-        transition: `all 0.9s ease ${delay}s`,
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translate3d(0, 0, 0)" : hiddenTransform(direction, distance),
+        transition: `opacity ${duration}ms ease-out ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
+        willChange: visible ? "auto" : "opacity, transform",
       }}
     >
       {children}
     </div>
   );
-};
-
-export default ScrollReveal;
+}
